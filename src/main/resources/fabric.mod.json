@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "blackest-night-v2",
+	"version": "${version}",
+	"name": "Blackest Night v2",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Carbonkid658!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/blackest-night-v2/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.carbon.BlackestNightV2"
+		],
+		"fabric-datagen": [
+			"com.carbon.BlackestNightV2DataGenerator"
+		]
+	},
+	"mixins": [
+		"blackest-night-v2.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"brightestday": "*"
+	}
+}
