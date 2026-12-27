@@ -18,6 +18,9 @@
 		"main": [
 			"com.carbon.BlackestNightV2"
 		],
+		"client": [
+			"com.carbon.client.BlackestNightClient"
+		],
 		"fabric-datagen": [
 			"com.carbon.BlackestNightV2DataGenerator"
 		]

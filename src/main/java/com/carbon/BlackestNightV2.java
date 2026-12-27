@@ -1,5 +1,7 @@
 package com.carbon;
 
+import com.carbon.blacklantern.Souls;
+import com.carbon.client.SoulsHud;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -14,7 +16,7 @@ public class BlackestNightV2 implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		LOGGER.info("Hello Fabric world!");
+		Souls.init();
 	}
 
 	public static Identifier id(String path) {
