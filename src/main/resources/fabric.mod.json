@@ -12,14 +12,14 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/blackest-night-v2/icon.png",
+	"icon": "assets/blacklantern/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
 			"com.carbon.BlackestNightV2"
 		],
 		"client": [
-			"com.carbon.client.BlackestNightClient"
+			"com.carbon.client.BlackLanternClient"
 		],
 		"fabric-datagen": [
 			"com.carbon.BlackestNightV2DataGenerator"

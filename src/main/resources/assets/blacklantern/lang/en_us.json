@@ -1,0 +1,17 @@
+{
+  "block.blacklantern.black_battery_core": "Black Battery Core",
+  "block.blacklantern.black_battery_frame": "Black Battery Frame",
+  "message.brightestday.ring_question.black": "Will you rise?",
+  "message.blacklantern.souls.dry": "The last soul fades. Your borrowed constructs shatter.",
+  "message.blacklantern.step1": "Slay any mob: %s / %s",
+  "message.blacklantern.step2": "Slay villagers and their kin: %s / %s",
+  "message.blacklantern.step3": "Slay the Ender Dragon or 2 elder guardians: %s / %s",
+  "message.blacklantern.step4": "Slay the Wither, a Warden or 3 ring bearers: %s / %s",
+  "message.blacklantern.done": "Black milestone %s of %s complete.",
+  "message.blacklantern.ready": "The path is finished. Die by your own hand.",
+  "message.blacklantern.reset": "Your bond to the black is broken. The path begins again.",
+  "message.blacklantern.offer": "You should be dead. Something dark is holding you here.",
+  "message.blacklantern.declined": "You turned the black away. The path begins again.",
+  "death.attack.blacklantern.heart_rip": "%1$s had their heart ripped out by %2$s",
+  "death.attack.blacklantern.refused": "%1$s chose to stay dead"
+}

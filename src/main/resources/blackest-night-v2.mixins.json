@@ -3,9 +3,15 @@
 	"package": "com.carbon.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"BatteryFrameBlockMixin",
+		"BrightestDayAttachmentsMixin",
+		"CentralPowerBatteryMixin",
 		"LanternCorpsMixin",
-		"RedRageMixin",
-		"RingPowerMixin"
+		"RedBloodMixin",
+		"RingJumpstartMixin",
+		"RingLoyaltyMixin",
+		"RingOffersMixin"
+
 	],
 	"injectors": {
 		"defaultRequire": 1
