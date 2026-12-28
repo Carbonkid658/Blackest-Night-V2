@@ -1,9 +1,6 @@
 package com.carbon;
 
-import com.carbon.blacklantern.BlackLanternBlocks;
-import com.carbon.blacklantern.BlackLanternConfig;
-import com.carbon.blacklantern.BlackPath;
-import com.carbon.blacklantern.BlackSouls;
+import com.carbon.blacklantern.*;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -20,6 +17,7 @@ public class BlackestNightV2 implements ModInitializer {
 		BlackLanternConfig.load();
 		BlackLanternBlocks.init();
 		BlackSouls.init();
+		HeartRip.init();
 		BlackPath.init();
 	}
 

@@ -16,6 +16,7 @@ public final class BlackPowers {
         for (RingPower<?> power : RingPowerRegistry.forCorps(LanternCorps.RED)) {
             if (!redOnly(power)) powers.add(power);
         }
+        powers.add(HeartRip.POWER);
         if (BlackSouls.flowing(player)) {
             for (RingPower<?> power : RedBlood.borrowed()) if (!powers.contains(power)) powers.add(power);
         }

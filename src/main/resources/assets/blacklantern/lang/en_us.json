@@ -13,5 +13,8 @@
   "message.blacklantern.offer": "You should be dead. Something dark is holding you here.",
   "message.blacklantern.declined": "You turned the black away. The path begins again.",
   "death.attack.blacklantern.heart_rip": "%1$s had their heart ripped out by %2$s",
-  "death.attack.blacklantern.refused": "%1$s chose to stay dead"
+  "death.attack.blacklantern.refused": "%1$s chose to stay dead",
+  "blacklantern.ring_power.heart_rip": "Heart Rip",
+  "message.blacklantern.heart_rip.no_target": "No heart within reach.",
+  "message.blacklantern.heart_rip.too_strong": "%s is still too strong. Weaken them to %s%% health."
 }
