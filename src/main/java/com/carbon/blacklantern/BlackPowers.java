@@ -18,6 +18,7 @@ public final class BlackPowers {
         }
 
         powers.add(HeartRip.POWER);
+
         if (BlackSouls.flowing(player)) {
             for (RingPower<?> power : RedBlood.borrowed()) if (!powers.contains(power)) powers.add(power);
         }
