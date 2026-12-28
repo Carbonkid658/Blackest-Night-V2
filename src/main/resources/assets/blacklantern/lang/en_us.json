@@ -1,20 +1,37 @@
 {
   "block.blacklantern.black_battery_core": "Black Battery Core",
   "block.blacklantern.black_battery_frame": "Black Battery Frame",
-  "message.brightestday.ring_question.black": "Will you rise?",
-  "message.blacklantern.souls.dry": "The last soul fades. Your borrowed constructs shatter.",
+
+  "message.brightestday.ring_question.black": "Rise",
+  "message.blacklantern.souls.dry": "Your last soul fades. Your borrowed constructs shatter.",
   "message.blacklantern.step1": "Slay any mob: %s / %s",
   "message.blacklantern.step2": "Slay villagers and their kin: %s / %s",
   "message.blacklantern.step3": "Slay the Ender Dragon or 2 elder guardians: %s / %s",
   "message.blacklantern.step4": "Slay the Wither, a Warden or 3 ring bearers: %s / %s",
   "message.blacklantern.done": "Black milestone %s of %s complete.",
-  "message.blacklantern.ready": "The path is finished. Die by your own hand.",
-  "message.blacklantern.reset": "Your bond to the black is broken. The path begins again.",
+  "message.blacklantern.ready": "Your path is finished. comit the final task and join Death .",
+  "message.blacklantern.reset": "Your bond to Death is broken. The path begins again.",
   "message.blacklantern.offer": "You should be dead. Something dark is holding you here.",
-  "message.blacklantern.declined": "You turned the black away. The path begins again.",
+  "message.blacklantern.declined": "You turned Death away. Your path begins again.",
+
   "death.attack.blacklantern.heart_rip": "%1$s had their heart ripped out by %2$s",
   "death.attack.blacklantern.refused": "%1$s chose to stay dead",
+
   "blacklantern.ring_power.heart_rip": "Heart Rip",
   "message.blacklantern.heart_rip.no_target": "No heart within reach.",
-  "message.blacklantern.heart_rip.too_strong": "%s is still too strong. Weaken them to %s%% health."
+  "message.blacklantern.heart_rip.too_strong": "%s is still too strong. Weaken them to %s%% health.",
+
+
+  "blackest-night-v2.server": "Blackest Night: Server",
+  "blackest-night-v2.server.blacklantern": "Black Lantern",
+  "blackest-night-v2.server.chargeperplayer": "Charge per Player Kill",
+  "blackest-night-v2.server.chargeperplayer.desc": "Charge a Black ring user gains with every player kill.",
+  "blackest-night-v2.server.chargepermob": "Charge per Mob Kill",
+  "blackest-night-v2.server.chargepermob.desc": "Charge a Black ring user gains with every player kill.",
+  "blackest-night-v2.server.soulsperkill": "Souls per Kill",
+  "blackest-night-v2.server.soulsperkill.desc": "Amount of Souls gained for every kill out of 100.",
+  "blackest-night-v2.server.heartriphealthpercent": "Heart Rip Health",
+  "blackest-night-v2.server.heartriphealthpercent.desc": "Percent of health Heart Rip will work at.",
+  "blackest-night-v2.server.heartripbonusthpercent": "Heart Rip Bonus",
+  "blackest-night-v2.server.heartripbonusthpercent.desc": "Bonus amount for extra charge modifier with Heart Rip"
 }

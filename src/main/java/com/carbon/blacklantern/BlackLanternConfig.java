@@ -1,23 +1,35 @@
 package com.carbon.blacklantern;
 
 import com.carbon.BlackestNightV2;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonParseException;
-import net.fabricmc.loader.api.FabricLoader;
+import me.fzzyhmstrs.fzzy_config.api.ConfigApiJava;
+import me.fzzyhmstrs.fzzy_config.api.RegisterType;
+import me.fzzyhmstrs.fzzy_config.config.Config;
+import me.fzzyhmstrs.fzzy_config.config.ConfigGroup;
+import me.fzzyhmstrs.fzzy_config.validation.number.ValidatedInt;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.datafix.fixes.ScoreboardDisplayNameFix;
+import org.apache.logging.log4j.core.pattern.AbstractStyleNameConverter;
+import org.jspecify.annotations.NonNull;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
-public class BlackLanternConfig {
-    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static BlackLanternConfig instance = new BlackLanternConfig();
+public class BlackLanternConfig extends Config {
 
+    public static BlackLanternConfig instance;
+
+    public BlackLanternConfig() {
+        super(BlackestNightV2.id("server"), "", BlackestNightV2.MOD_ID, "server");
+    }
+
+    public ConfigGroup blackLantern = new ConfigGroup("blackLantern");
+    @ValidatedInt.Restrict(min = 1, max = 5000)
     public int chargePerPlayer = 200;
+    @ValidatedInt.Restrict(min = 1, max = 5000)
     public int chargePerMob = 100;
+    @ValidatedInt.Restrict(min = 1, max = 100)
     public int soulsPerKill = 10;
+    @ValidatedInt.Restrict(min = 1, max = 100)
     public int heartRipHealthPercent = 30;
+    @ValidatedInt.Restrict(min = 1, max = 100)
     public int heartRipBonusPercent = 10;
 
     public static BlackLanternConfig get() {
@@ -25,15 +37,7 @@ public class BlackLanternConfig {
     }
 
     public static void load() {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("blacklantern.json");
-        try {
-            if (Files.exists(file)) {
-                BlackLanternConfig loaded = GSON.fromJson(Files.readString(file), BlackLanternConfig.class);
-                if (loaded != null) instance = loaded;
-            }
-            Files.writeString(file, GSON.toJson(instance));
-        } catch (IOException | JsonParseException exception) {
-            BlackestNightV2.LOGGER.error("Could not load {}, using defaults", file, exception);
-        }
+        instance= ConfigApiJava.registerAndLoadConfig(BlackLanternConfig::new, RegisterType.BOTH);
     }
+
 }

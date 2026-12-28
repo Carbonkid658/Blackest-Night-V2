@@ -52,8 +52,10 @@ public final class BlackPath {
     private static final List<Step> STEPS = List.of(
             new Step(25, victim -> victim instanceof Mob ? 1 : 0),
             new Step(30, victim -> VILLAGER_FAMILY.contains(victim.getType()) ? 1 : 0),
-            new Step(2, victim -> is(victim, EntityTypes.ENDER_DRAGON) ? 2 : is(victim, EntityTypes.ELDER_GUARDIAN) ? 1 : 0),
-            new Step(3, victim -> is(victim, EntityTypes.WITHER) || is(victim, EntityTypes.WARDEN) ? 3 : DYING_BEARERS.contains(victim.getUUID()) ? 1 : 0));
+            new Step(2, victim -> is(victim,
+                    EntityTypes.ENDER_DRAGON) ? 2 : is(victim, EntityTypes.ELDER_GUARDIAN) ? 1 : 0),
+            new Step(3, victim -> is(victim, EntityTypes.WITHER) || is(victim,
+                    EntityTypes.WARDEN) ? 3 : DYING_BEARERS.contains(victim.getUUID()) ? 1 : 0));
 
     public record Progress(int completed, int count, boolean bonded) {
         public static final Progress NONE = new Progress(0, 0, false);
@@ -62,7 +64,8 @@ public final class BlackPath {
                 Codec.INT.optionalFieldOf("completed", 0).forGetter(Progress::completed),
                 Codec.INT.optionalFieldOf("count", 0).forGetter(Progress::count),
                 Codec.BOOL.optionalFieldOf("bonded", false).forGetter(Progress::bonded)
-        ).apply(instance, Progress::new));
+        )
+                .apply(instance, Progress::new));
     }
 
     public static final AttachmentType<Progress> PROGRESS =
@@ -76,13 +79,16 @@ public final class BlackPath {
 
     public static void init() {
         ServerLivingEntityEvents.ALLOW_DEATH.register(BlackPath::allowDeath);
-        ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source, amount) -> !CHOOSING.contains(victim.getUUID()));
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register((victim, source,
+                                                        amount) -> !CHOOSING.contains(victim.getUUID()));
         ServerLivingEntityEvents.AFTER_DEATH.register(BlackPath::onDeath);
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> CHOOSING.remove(handler.player.getUUID()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler,
+                                                        server) -> CHOOSING.remove(handler.player.getUUID()));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             CHOOSING.clear();
             DYING_BEARERS.clear();
         });
+
         ServerTickEvents.END_SERVER_TICK.register(BlackPath::tick);
     }
 
@@ -107,9 +113,11 @@ public final class BlackPath {
 
         player.setHealth(1.0F);
         CHOOSING.add(player.getUUID());
-        player.sendSystemMessage(Component.translatable("message.blacklantern.offer").withStyle(ChatFormatting.ITALIC).withColor(LanternCorps.BLACK.color()));
+        player.sendSystemMessage(Component.translatable("message.blacklantern.offer").withStyle(ChatFormatting.ITALIC)
+                .withColor(LanternCorps.BLACK.color()));
         RingLoyalty.offer(player, RingOffers.forge(LanternCorps.BLACK, player), new RingLoyalty.Offer() {
-            @Override
+
+           @Override
             public boolean accept(ServerPlayer bearer, ItemStack ring) {
                 return rise(bearer);
             }
@@ -119,6 +127,7 @@ public final class BlackPath {
                 fall(bearer);
             }
         });
+
         return false;
     }
 
@@ -140,7 +149,8 @@ public final class BlackPath {
     private static void fall(ServerPlayer player) {
         CHOOSING.remove(player.getUUID());
         player.setAttached(PROGRESS, Progress.NONE);
-        player.sendSystemMessage(Component.translatable("message.blacklantern.declined").withStyle(ChatFormatting.ITALIC).withColor(LanternCorps.BLACK.color()));
+        player.sendSystemMessage(Component.translatable("message.blacklantern.declined").withStyle(ChatFormatting.ITALIC)
+                .withColor(LanternCorps.BLACK.color()));
         player.hurtServer(player.level(), player.level().damageSources().source(REFUSED), Float.MAX_VALUE);
     }
 
@@ -159,27 +169,40 @@ public final class BlackPath {
         int number = progress.completed() + 1;
         int count = Math.min(step.goal(), progress.count() + points);
         int color = LanternCorps.BLACK.color();
-        killer.sendOverlayMessage(Component.translatable("message.blacklantern.step" + number, count, step.goal()).withColor(color));
+        killer.sendOverlayMessage(Component.translatable("message.blacklantern.step" + number, count, step.goal())
+                .withColor(color));
         if (count < step.goal()) {
             killer.setAttached(PROGRESS, new Progress(progress.completed(), count, false));
             return;
         }
+
         killer.setAttached(PROGRESS, new Progress(number, 0, false));
-        killer.sendSystemMessage(Component.translatable("message.blacklantern.done", number, STEPS.size()).withStyle(ChatFormatting.BOLD).withColor(color));
+
+        killer.sendSystemMessage(Component.translatable("message.blacklantern.done", number, STEPS.size()).withStyle(ChatFormatting.BOLD)
+                .withColor(color));
+
         if (number == STEPS.size()) {
-            killer.sendSystemMessage(Component.translatable("message.blacklantern.ready").withStyle(ChatFormatting.ITALIC).withColor(color));
+            killer.sendSystemMessage(Component.translatable("message.blacklantern.ready").withStyle(ChatFormatting.ITALIC)
+                    .withColor(color));
         }
     }
 
     private static void tick(MinecraftServer server) {
-        CHOOSING.removeIf(id -> server.getPlayerList().getPlayer(id) instanceof ServerPlayer player && !RingLoyalty.awaiting(player));
+        CHOOSING.removeIf(id -> server.getPlayerList().getPlayer(id)
+                instanceof ServerPlayer player && !RingLoyalty.awaiting(player));
+
         if (server.getTickCount() % 20 != 0) return;
+
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            boolean bonded = RingBonds.owned(server, player.getUUID()).map(entry -> entry.getValue().corps() == LanternCorps.BLACK).orElse(false);
+            boolean bonded = RingBonds.owned(server, player.getUUID())
+                    .map(entry -> entry.getValue().corps() == LanternCorps.BLACK).orElse(false);
+
             Progress progress = get(player);
             if (bonded && !progress.bonded()) {
                 player.setAttached(PROGRESS, new Progress(progress.completed(), progress.count(), true));
-            } else if (!bonded && progress.bonded() && !BlackSouls.wearsBlack(player)) {
+            }
+
+            else if (!bonded && progress.bonded() && !BlackSouls.wearsBlack(player)) {
             }
         }
     }

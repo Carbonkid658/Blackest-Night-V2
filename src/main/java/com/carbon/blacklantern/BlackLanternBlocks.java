@@ -21,11 +21,14 @@ import java.util.function.Function;
 
 public final class BlackLanternBlocks {
     public static final Block BLACK_BATTERY_CORE = register("black_battery_core",
-            properties -> new BatteryCoreBlock(LanternCorps.BLACK, () -> Blocks.DEEPSLATE_TILES, properties.strength(5.0F, 1200.0F)
-                    .requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).sound(SoundType.DEEPSLATE_TILES).lightLevel(_ -> 15)));
+            properties -> new BatteryCoreBlock(LanternCorps.BLACK, () ->
+                    Blocks.DEEPSLATE_TILES, properties.strength(5.0F, 1200.0F)
+                    .requiresCorrectToolForDrops().pushReaction(PushReaction.IMMOVEABLE).sound(SoundType.DEEPSLATE_TILES)
+                    .lightLevel(_ -> 15)));
 
     public static final Block BLACK_BATTERY_FRAME = register("black_battery_frame",
-            properties -> new BlackFrameBlock(properties.strength(5.0F, 1200.0F).pushReaction(PushReaction.IMMOVEABLE)
+            properties -> new BlackFrameBlock(properties.strength(5.0F, 1200.0F)
+                    .pushReaction(PushReaction.IMMOVEABLE)
                     .noOcclusion().sound(SoundType.DEEPSLATE_TILES)));
 
     private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory) {
@@ -35,9 +38,11 @@ public final class BlackLanternBlocks {
 
     public static void init() {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, BlackestNightV2.id("black_battery_core"));
-        Registry.register(BuiltInRegistries.ITEM, key, new BlockItem(BLACK_BATTERY_CORE, new Item.Properties().setId(key).useBlockDescriptionPrefix()));
-        CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB, BrightestDay.id("brightest_day")))
-                .register(output -> output.accept(BLACK_BATTERY_CORE));
+        Registry.register(BuiltInRegistries.ITEM, key, new BlockItem(BLACK_BATTERY_CORE, new Item.Properties()
+                .setId(key).useBlockDescriptionPrefix()));
+        CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
+                        BrightestDay.id("brightest_day"))).register(output ->
+                output.accept(BLACK_BATTERY_CORE));
     }
 
     private BlackLanternBlocks() {}

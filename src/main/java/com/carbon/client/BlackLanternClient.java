@@ -20,7 +20,8 @@ public class BlackLanternClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, BlackestNightV2.id("soul_meter"), BlackLanternClient::extract);
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, BlackestNightV2.id("soul_meter"),
+                BlackLanternClient::extract);
     }
 
     private static void extract(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {

@@ -67,24 +67,38 @@ public final class BlackSouls {
 
     private static void onDeath(LivingEntity victim, DamageSource source) {
         if (!(source.getEntity() instanceof ServerPlayer killer) || killer == victim || !wearsBlack(killer)) return;
+
         BlackLanternConfig config = BlackLanternConfig.get();
+
         int charge;
+
         if (victim instanceof Player) charge = config.chargePerPlayer;
+
         else if (victim instanceof Mob) charge = config.chargePerMob;
+
         else return;
+
         if (source.is(HeartRip.DAMAGE)) charge += Math.round(charge * config.heartRipBonusPercent / 100.0F);
 
         fuel(killer, charge);
+
         LAST_KILL.put(killer.getUUID(), now(killer.level().getServer()));
+
         set(killer, Math.min(MAX, get(killer) + config.soulsPerKill));
     }
 
     private static void fuel(ServerPlayer player, int amount) {
         ItemStack ring = PowerRingItem.getWornRing(player);
-        if (ring.isEmpty() || amount <= 0 || CentralPowerBattery.severed(player.level().getServer(), LanternCorps.BLACK)) return;
+
+        if (ring.isEmpty() || amount <= 0 || CentralPowerBattery.severed(player.level()
+                .getServer(), LanternCorps.BLACK)) return;
+
         int room = RingRanks.capacity(player, LanternCorps.BLACK) - PowerRingItem.getRingPower(ring);
+
         if (room <= 0) return;
+
         PowerRingItem.chargeRing(ring, Math.min(amount, room));
+
         if (ring == BrightestDayAttachments.getRing(player)) BrightestDayAttachments.setRing(player, ring);
     }
 
@@ -136,6 +150,7 @@ public final class BlackSouls {
             }
             if (sustaining(player)) spend(player, DRAIN_PER_SECOND);
         }
+
         LAST_KILL.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
     }
 

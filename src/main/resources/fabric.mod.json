@@ -28,11 +28,20 @@
 	"mixins": [
 		"blackest-night-v2.mixins.json"
 	],
+	"suggests": {
+		"lambdynlights": "*",
+		"jei": "*",
+		"modmenu": "*",
+		"voicechat": "*"
+	},
 	"depends": {
 		"fabricloader": ">=0.19.5",
 		"minecraft": "~26.3",
 		"java": ">=25",
-		"fabric-api": "*",
-		"brightestday": "*"
+		"fabric-api": ">=0.165.2",
+		"player_animation_library": "*",
+		"fabric-language-kotlin": ">=1.13.11",
+		"fzzy_config": ">=0.7.7"
 	}
+
 }

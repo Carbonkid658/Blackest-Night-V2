@@ -22,7 +22,8 @@ import net.minecraft.world.entity.player.Player;
 import java.util.Set;
 
 public final class HeartRip extends ConstructRingPower {
-    public static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, BlackestNightV2.id("heart_rip"));
+    public static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE,
+            BlackestNightV2.id("heart_rip"));
     public static final HeartRip POWER = new HeartRip();
 
     private static final Set<EntityType<?>> BOSSES = Set.of(EntityTypes.WITHER, EntityTypes.ENDER_DRAGON, EntityTypes.WARDEN);
@@ -59,7 +60,8 @@ public final class HeartRip extends ConstructRingPower {
 
     private static boolean allowed(ServerPlayer killer, LivingEntity victim) {
         if (victim instanceof Player player) return !player.getAbilities().invulnerable && killer.canHarmPlayer(player);
-        return victim instanceof Mob && !victim.isInvulnerable() && !BOSSES.contains(victim.getType());
+        return victim instanceof Mob &&
+                !victim.isInvulnerable() && !BOSSES.contains(victim.getType());
     }
 
     private static void rip(ServerPlayer killer, LivingEntity victim) {
@@ -67,8 +69,10 @@ public final class HeartRip extends ConstructRingPower {
         if (!victim.hurtServer(level, level.damageSources().source(DAMAGE, killer), Float.MAX_VALUE)) return;
 
         level.sendParticles(new DustParticleOptions(LanternCorps.RED.color(), 1.6F), victim.getX(), victim.getY(0.7), victim.getZ(), 30, 0.2, 0.3, 0.2, 0.0);
-        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 3.0F, 1.0F);
-        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 0.6F);
+        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.WARDEN_HEARTBEAT,
+                SoundSource.PLAYERS, 3.0F, 1.0F);
+        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.PLAYER_ATTACK_CRIT,
+                SoundSource.PLAYERS, 1.0F, 0.6F);
     }
 
     private static void tell(ServerPlayer player, Component message) {

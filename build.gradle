@@ -5,9 +5,24 @@ plugins {
 
 repositories {
 	mavenCentral()
-	maven { url = uri("https://repo.redlance.org/public") }
-	maven { url = uri("https://maven.terraformersmc.com/releases") }
-	maven { url = uri("https://maven.fzzyhmstrs.me") }
+
+	maven {
+		url = uri("https://repo.redlance.org/public")
+	}
+
+	maven {
+		url = uri("https://maven.terraformersmc.com/releases")
+	}
+
+	maven {
+		url = uri("https://maven.fzzyhmstrs.me")
+	}
+
+	maven {
+		name = "Terraformers"
+		url = "https://maven.terraformersmc.com/"
+
+	}
 }
 
 fabricApi {
@@ -26,6 +41,7 @@ dependencies {
 	implementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
 	implementation "me.fzzyhmstrs:fzzy_config:${project.fzzy_config_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
 }
 
 processResources {
@@ -70,9 +86,6 @@ publishing {
 
 	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
 	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
+
 	}
 }
